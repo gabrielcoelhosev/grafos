@@ -1,0 +1,32 @@
+# services:
+#   postgres:
+#     image: postgres:17
+#     container_name: grafos-postges
+#     restart: unless-stopped
+#     environment:
+#       POSTGRES_DB: grafos
+#       POSTGRES_USER: postgres
+#       POSTGRES_PASSWORD: grafos
+#     ports:
+#       - "5432:5432"
+#     volumes:
+#       - postgres_data:/var/lib/postgresql/data
+
+# volumes:
+#   postgres_data:
+
+services:
+  neo4j:
+    image: neo4j:5
+    container_name: neo4j
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/password
+    volumes:
+      - neo4j_data:/data
+
+volumes:
+  postgres_data:
+  neo4j_data:
