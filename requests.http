@@ -2,4 +2,61 @@ GET http://localhost:3333/check
 
 ###
 
+POST http://localhost:3333/grafos/conceitos/seed
+
+###
+
+GET http://localhost:3333/grafos/conceitos
+
+###
+
 GET http://localhost:3333/usuarios/
+
+###
+
+POST http://localhost:3333/usuarios/seed
+
+###
+
+POST http://localhost:3333/usuarios/
+Content-Type: application/json
+
+{
+  "nome": "Ana",
+  "email": "ana@email.com"
+}
+
+###
+
+POST http://localhost:3333/usuarios/
+Content-Type: application/json
+
+{
+  "nome": "Bruno",
+  "email": "bruno@email.com"
+}
+
+###
+
+# Troque os IDs pelos IDs retornados ao criar os usuarios.
+POST http://localhost:3333/usuarios/ID_DA_ANA/segue/ID_DO_BRUNO
+
+###
+
+POST http://localhost:3333/usuarios/ana/amigos/bruno
+
+###
+
+GET http://localhost:3333/usuarios/ana/recomendacoes?limite=5
+
+###
+
+GET http://localhost:3333/usuarios/ana/recomendacoes/posts
+
+###
+
+GET http://localhost:3333/usuarios/ana/recomendacoes/paginas
+
+###
+
+GET http://localhost:3333/usuarios/ID_DA_ANA/rede?profundidade=2

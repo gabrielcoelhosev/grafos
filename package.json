@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon src/server.js"
+    "dev": "nodemon src/server.js",
+    "seed:neo4j": "node scripts/seedNeo4j.js"
   },
   "keywords": [],
   "author": "",
